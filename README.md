@@ -4,7 +4,7 @@
 | ----------------- | --------------- |
 | Rachel Gao        | rgao05          |
 | Shritan Kondaveti | skondaveti-sys  |
-| Nitya Vobugari    | nityavobugari18 |
+| Nitya Vobugari    | nityavobugari18 | 
 
 ## Section 2: Working Agreement
 - We will communicate day-to-day using our group chat on iMessages. Occasionally we can call or use zoom if needed.
