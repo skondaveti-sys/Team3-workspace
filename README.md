@@ -4,7 +4,7 @@
 | ----------------- | --------------- |
 | Rachel Gao        | rgao05          |
 | Shritan Kondaveti | skondaveti-sys  |
-| Nitya Vobugari    | nityavobugari18 | 
+| Nitya Vobugari    | nityavobugari18 |
 
 ## Section 2: Working Agreement
 - We will communicate day-to-day using our group chat on iMessages. Occasionally we can call or use zoom if needed.
@@ -25,6 +25,11 @@ Our team was thinking of building some sort of public transportation helper. Som
 6. Set up/Connect to MongoDB: `dc-up mongo`
   - To check that it is running make sure that when running `dps` it lists `mongo`. Finally connect by typing `mongo-dev` into your terminal. Type `exit` to leave the shell.
 7. Run `npm start`  to run up the server again, and you should be able to view it on `http://localhost:3000/`
+#### How to run tests:
+(make sure to have run all the steps above first)
+1. Run `npm test` in order to run all tests.
+2. Run `npm test -- __tests__/addressesService.test.js` to run only tests for the addresses feature.
+3. Run `npm test -- __tests__/outagesService.test.js` to run only tests for the outages feature.
 
 ## Feature: Report an outage
 Go to `/outages`. Enter a station and a description of what is not working (for example "Elevator to platform B is out"), next you press "Report outage". The report is sent to the server (`POST /outages`), saved, and appears in the "Reported outages" list on the page without a reload. It is still there after a refresh or a server restart.
