@@ -47,6 +47,15 @@
       </div>
     </form>
 
+    <section aria-labelledby="route-outages-heading" class="mt-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <h2 id="route-outages-heading" class="text-lg font-semibold text-slate-900">Outages on your route</h2>
+      <ul id="route-outages" aria-live="polite" class="mt-2 space-y-1 text-slate-700">
+        <li>Enter your addresses to see outages.</li>
+      </ul>
+    </section>
+
+    
+
     <% if (locals.result) { %>
       <section id="result" aria-labelledby="result-heading"
                class="mt-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">

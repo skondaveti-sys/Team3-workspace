@@ -1,5 +1,7 @@
 import { Ok, Err } from "../result.js";
 import { save } from "../repositories/addressesRepository.js";
+import * as outagesRepository from "../repositories/outagesRepository.js";
+import { toOutageDto } from "../dtos/outageDto.js";
 
 export const saveAddresses = async (startAddress, endAddress) => {
   if (!startAddress.trim() || !endAddress.trim()) {
@@ -14,5 +16,15 @@ export const saveAddresses = async (startAddress, endAddress) => {
 
   await save(journey)
 
-  return Ok(journey)
+  const outages = [];
+  const allOutages = await outagesRepository.getAll();
+
+  for (const outage of allOutages) {
+    const station = outage.station.toLowerCase();
+    if (startAddress.toLowerCase().includes(station) || endAddress.toLowerCase().includes(station)) {
+      outages.push(toOutageDto(outage));
+    }
+  }
+
+  return Ok({ start: startAddress, end: endAddress, outages: outages })
 }

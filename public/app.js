@@ -14,6 +14,22 @@ function showMessage(text, isError) {
   message.appendChild(p);
 }
 
+const outageList = document.getElementById('route-outages');
+
+function showOutages(outages) {
+  outageList.replaceChildren();
+  if (outages.length === 0) {
+    const li = document.createElement('li');
+    li.textContent = 'No reported outages for this route.';
+    outageList.appendChild(li);
+  }
+  for (const outage of outages) {
+    const li = document.createElement('li');
+    li.textContent = `${outage.station}: ${outage.description}`;
+    outageList.appendChild(li);
+  }
+}
+
 if (form && message) {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -44,6 +60,7 @@ if (form && message) {
       }
 
       showMessage(`Saved your route from ${data.start} to ${data.end}.`, false);
+      showOutages(data.outages);
       form.reset();
     } catch (networkError) {
       showMessage('Could not reach the server. Check your connection and try again.', true);
