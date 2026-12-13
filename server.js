@@ -37,7 +37,7 @@ app.use(session({
 app.use(attachUser);
 
 app.get("/", (req, res) => {
-  res.render("home", { title: "Home", currentUser: req.currentUser })
+  res.render("home", { title: "Home", currentUser: req.currentUser, active: "home" })
 });
 
 app.use("/addresses", addressesRouter);
