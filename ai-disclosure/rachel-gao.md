@@ -12,3 +12,6 @@
 
 ## Sprint 4
 - Along with materials in the Unit 17 reading, I used ChatGPT to understand callback functions, understand how to use the req.session functions in order to be able to adapt the controller to use express session + connect mongo, and not cookie parser.
+
+## Sprint 5
+- No AI used at all.
