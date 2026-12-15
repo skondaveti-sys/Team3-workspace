@@ -50,7 +50,7 @@ This feature allows us to understand where the user is currently and then the de
 
 ## System Diagrams
 
-![System Diagrams](images/s5sd.jpg)
+![System Diagrams](images/sprint-5-sd.jpg)
 
 ## Sprint 3 Changes
 1. Swap to MongoDB: Both the /addresses and /outages feature routes hit MongoDB. Both the repository files changed for these features. Rather than reading and writing to addresses.json and data outages.json, the data can now be more flexibly managed in MongoDB. When swapping from file to real database we ran into the exception. Changes were made to views/outages.ejs and dtos/outageDto.js as previously outage.id was used to refer to the assumed array position however now due to swapping to MongoDB outage.id becomes outage._id in order to get the real MongoDB id.
